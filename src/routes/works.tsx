@@ -1,4 +1,6 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   ArrowUpRight,
   ChartNoAxesCombined,
@@ -9,6 +11,12 @@ import {
   ShieldCheck,
   Smartphone,
 } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
+import { useEffect, useRef } from "react";
+
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 export const Route = createFileRoute("/works")({
   head: () => ({
@@ -27,6 +35,9 @@ export const Route = createFileRoute("/works")({
 });
 
 function WorksPage() {
+  const rootRef = useRef<HTMLDivElement>(null);
+  const shouldReduceMotion = useReducedMotion();
+
   const projects = [
     {
       title: "Nova Pulse",
@@ -122,11 +133,106 @@ function WorksPage() {
     },
   ];
 
+  useEffect(() => {
+    if (!rootRef.current || shouldReduceMotion) {
+      return;
+    }
+
+    const ctx = gsap.context(() => {
+      const media = gsap.matchMedia();
+
+      media.add("(min-width: 768px)", () => {
+        gsap.utils
+          .toArray<HTMLElement>("[data-parallax-image]")
+          .forEach((element, index) => {
+            gsap.fromTo(
+              element,
+              {
+                yPercent: index % 2 === 0 ? -8 : -4,
+                scale: 1.08,
+              },
+              {
+                yPercent: index % 2 === 0 ? 8 : 4,
+                ease: "none",
+                scrollTrigger: {
+                  trigger:
+                    element.closest("[data-project-row]") ?? element.parentElement,
+                  start: "top bottom",
+                  end: "bottom top",
+                  scrub: true,
+                },
+              },
+            );
+          });
+
+        gsap.utils
+          .toArray<HTMLElement>("[data-ledger-item]")
+          .forEach((element, index) => {
+            gsap.to(element, {
+              y: index % 2 === 0 ? -16 : 16,
+              ease: "none",
+              scrollTrigger: {
+                trigger: rootRef.current,
+                start: "top top",
+                end: "bottom bottom",
+                scrub: true,
+              },
+            });
+          });
+
+        gsap.utils
+          .toArray<HTMLElement>("[data-principle-row]")
+          .forEach((element, index) => {
+            gsap.to(element, {
+              x: index % 2 === 0 ? 14 : -14,
+              ease: "none",
+              scrollTrigger: {
+                trigger: element,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: true,
+              },
+            });
+          });
+      });
+
+      return () => media.revert();
+    }, rootRef);
+
+    return () => ctx.revert();
+  }, [shouldReduceMotion]);
+
+  const sectionReveal = shouldReduceMotion
+    ? {}
+    : {
+        initial: { opacity: 0, y: 32 },
+        whileInView: { opacity: 1, y: 0 },
+        viewport: { once: true, amount: 0.18 },
+        transition: {
+          duration: 0.72,
+          ease: [0.22, 1, 0.36, 1] as const,
+        },
+      };
+
+  const getRevealProps = (delay = 0) =>
+    shouldReduceMotion
+      ? {}
+      : {
+          initial: { opacity: 0, y: 24 },
+          whileInView: { opacity: 1, y: 0 },
+          viewport: { once: true, amount: 0.2 },
+          transition: {
+            duration: 0.64,
+            delay,
+            ease: [0.22, 1, 0.36, 1] as const,
+          },
+        };
+
   return (
-    <div className="bg-[#F8F8F8] pt-28 text-[#1A1A1A]">
-      <section className="px-6 pb-20 pt-8">
+    <div ref={rootRef} className="bg-[#F8F8F8] pt-28 text-[#1A1A1A]">
+      <motion.section className="px-6 pb-20 pt-8" {...sectionReveal}>
         <div className="mx-auto grid max-w-7xl gap-10 border-b border-gray-200 pb-16 lg:grid-cols-[minmax(0,1.3fr)_minmax(280px,0.7fr)]">
-          <div className="space-y-6">
+          <motion.div className="space-y-6" {...getRevealProps()}>
             <p className="text-sm font-semibold uppercase tracking-[0.22em] text-gray-500">
               Selected Works
             </p>
@@ -134,16 +240,18 @@ function WorksPage() {
               Products shaped around traction, not presentation.
             </h1>
             <p className="max-w-2xl text-lg leading-8 text-gray-600">
-              A focused view of recent Nova Dev Team work across platform rebuilds,
-              mobile launches, infrastructure migrations, and commerce
+              A focused view of recent Nova Dev Team work across platform
+              rebuilds, mobile launches, infrastructure migrations, and commerce
               optimization.
             </p>
-          </div>
+          </motion.div>
           <div className="grid gap-4 self-end sm:grid-cols-2 lg:grid-cols-1">
-            {ledger.map((item) => (
-              <div
+            {ledger.map((item, index) => (
+              <motion.div
                 key={item.label}
+                data-ledger-item
                 className="flex min-h-16 items-start gap-3 border-b border-gray-200 pb-4"
+                {...getRevealProps(index * 0.06)}
               >
                 <div className="mt-0.5 flex h-11 w-11 items-center justify-center rounded-xl bg-white ring-1 ring-gray-200">
                   <item.icon size={18} />
@@ -156,15 +264,18 @@ function WorksPage() {
                     {item.value}
                   </p>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
-      </section>
+      </motion.section>
 
-      <section className="px-6 pb-24">
+      <motion.section className="px-6 pb-24" {...sectionReveal}>
         <div className="mx-auto max-w-7xl">
-          <div className="mb-8 flex items-center justify-between gap-6 border-b border-gray-200 pb-5">
+          <motion.div
+            className="mb-8 flex items-center justify-between gap-6 border-b border-gray-200 pb-5"
+            {...getRevealProps()}
+          >
             <div>
               <h2 className="text-3xl font-bold tracking-tight md:text-4xl">
                 Recent delivery highlights
@@ -174,27 +285,34 @@ function WorksPage() {
                 outcomes, and enough implementation detail to show the work.
               </p>
             </div>
-          </div>
+          </motion.div>
 
           <div className="space-y-16">
             {projects.map((project, index) => (
-              <article
+              <motion.article
                 key={project.title}
+                data-project-row
                 className="grid gap-8 border-b border-gray-200 pb-16 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]"
+                {...getRevealProps(index * 0.08)}
               >
-                <div className={index % 2 === 1 ? "lg:order-2" : ""}>
+                <motion.div
+                  className={index % 2 === 1 ? "lg:order-2" : ""}
+                  {...getRevealProps(0.06 + index * 0.08)}
+                >
                   <div className="aspect-[16/10] overflow-hidden rounded-2xl bg-[#E9E9E6]">
                     <img
+                      data-parallax-image
                       src={project.image}
                       alt={project.title}
-                      className="h-full w-full object-cover grayscale"
+                      className="h-full w-full object-cover grayscale will-change-transform"
                       referrerPolicy="no-referrer"
                     />
                   </div>
-                </div>
+                </motion.div>
 
-                <div
+                <motion.div
                   className={`grid gap-6 ${index % 2 === 1 ? "lg:order-1" : ""}`}
+                  {...getRevealProps(0.1 + index * 0.08)}
                 >
                   <div className="flex flex-wrap items-center gap-3 text-sm text-gray-500">
                     <span className="font-semibold text-[#1A1A1A]">
@@ -239,28 +357,33 @@ function WorksPage() {
                       ))}
                     </div>
                   </div>
-                </div>
-              </article>
+                </motion.div>
+              </motion.article>
             ))}
           </div>
         </div>
-      </section>
+      </motion.section>
 
-      <section className="bg-[#111111] px-6 py-20 text-white">
+      <motion.section
+        className="bg-[#111111] px-6 py-20 text-white"
+        {...sectionReveal}
+      >
         <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-          <div>
+          <motion.div {...getRevealProps()}>
             <p className="text-sm font-semibold uppercase tracking-[0.22em] text-white/50">
               How we work
             </p>
             <h2 className="mt-4 text-4xl font-bold tracking-tight md:text-5xl">
               Delivery stays sharp when decisions stay visible.
             </h2>
-          </div>
+          </motion.div>
           <div className="space-y-8">
-            {principles.map((principle) => (
-              <div
+            {principles.map((principle, index) => (
+              <motion.div
                 key={principle.title}
+                data-principle-row
                 className="grid gap-4 border-b border-white/10 pb-8 sm:grid-cols-[52px_minmax(0,1fr)]"
+                {...getRevealProps(index * 0.08)}
               >
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/5 ring-1 ring-white/10">
                   <principle.icon size={20} />
@@ -271,15 +394,15 @@ function WorksPage() {
                     {principle.detail}
                   </p>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
-      </section>
+      </motion.section>
 
-      <section className="px-6 py-20">
+      <motion.section className="px-6 py-20" {...sectionReveal}>
         <div className="mx-auto flex max-w-7xl flex-col gap-8 border-t border-gray-200 pt-10 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-2xl">
+          <motion.div className="max-w-2xl" {...getRevealProps()}>
             <p className="text-sm font-semibold uppercase tracking-[0.22em] text-gray-500">
               Next project
             </p>
@@ -287,11 +410,15 @@ function WorksPage() {
               Have a product that needs clearer momentum?
             </h2>
             <p className="mt-4 text-base leading-8 text-gray-600">
-              We scope around delivery constraints early, then build the product,
-              frontend, and supporting system with the same level of rigor.
+              We scope around delivery constraints early, then build the
+              product, frontend, and supporting system with the same level of
+              rigor.
             </p>
-          </div>
-          <div className="flex flex-col gap-3 sm:flex-row">
+          </motion.div>
+          <motion.div
+            className="flex flex-col gap-3 sm:flex-row"
+            {...getRevealProps(0.1)}
+          >
             <a
               href="/#contact"
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-black px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-black/85"
@@ -306,9 +433,9 @@ function WorksPage() {
             >
               Browse featured work
             </Link>
-          </div>
+          </motion.div>
         </div>
-      </section>
+      </motion.section>
     </div>
   );
 }
