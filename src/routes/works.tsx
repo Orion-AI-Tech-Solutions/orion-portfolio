@@ -22,12 +22,12 @@ export const Route = createFileRoute("/works")({
   head: () => ({
     meta: [
       {
-        title: "Works | Nova Dev Team",
+        title: "Works | Luminara",
       },
       {
         name: "description",
         content:
-          "Selected Nova Dev Team projects across product design, full-stack delivery, mobile engineering, and cloud platforms.",
+          "Selected Luminara projects across product design, full-stack delivery, mobile engineering, and cloud platforms.",
       },
     ],
   }),
@@ -240,7 +240,7 @@ function WorksPage() {
               Products shaped around traction, not presentation.
             </h1>
             <p className="max-w-2xl text-lg leading-8 text-gray-600">
-              A focused view of recent Nova Dev Team work across platform
+              A focused view of recent Luminara work across platform
               rebuilds, mobile launches, infrastructure migrations, and commerce
               optimization.
             </p>
