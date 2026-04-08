@@ -31,7 +31,9 @@ export function NavigationHeader() {
       <nav
         className={cn(
           "fixed top-0 left-0 right-0 z-50 px-6 py-4 transition-all duration-300",
-          scrolled ? "bg-white/80 shadow-sm backdrop-blur-md" : "bg-transparent",
+          scrolled
+            ? "bg-white/80 shadow-sm backdrop-blur-md"
+            : "bg-transparent",
         )}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between">
@@ -78,7 +80,9 @@ export function NavigationHeader() {
             type="button"
             className="p-2 md:hidden"
             aria-expanded={isMenuOpen}
-            aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-label={
+              isMenuOpen ? "Close navigation menu" : "Open navigation menu"
+            }
             onClick={() => setIsMenuOpen((open) => !open)}
           >
             {isMenuOpen ? <X /> : <Menu />}

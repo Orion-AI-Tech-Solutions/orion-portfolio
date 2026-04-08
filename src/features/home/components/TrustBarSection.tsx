@@ -7,7 +7,7 @@ export function TrustBarSection() {
 
   return (
     <motion.section
-      className="mb-32 border-y border-gray-100 px-6 py-12"
+      className="mb-32 border-y border-gray-100 px-6 pb-12 pt-6"
       {...sectionReveal}
     >
       <div className="mx-auto max-w-7xl">

@@ -1,118 +1,182 @@
-import { Globe, Github, Linkedin, Twitter } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { ArrowUpRight, Facebook, Github, Mail } from "lucide-react";
 import { motion } from "motion/react";
 
 import { useHomeMotion } from "../context/HomeMotionProvider";
+
+const socialLinks = [
+  {
+    href: "https://facebook.com/luminara",
+    label: "Luminara on Facebook",
+    icon: Facebook,
+  },
+  {
+    href: "https://github.com/luminara",
+    label: "Luminara on GitHub",
+    icon: Github,
+  },
+  {
+    href: "mailto:hello@luminara.dev",
+    label: "Email Luminara",
+    icon: Mail,
+  },
+] as const;
+
+const studioAvatars = [
+  { initials: "PM", className: "bg-[#232326] text-white" },
+  { initials: "UX", className: "bg-[#dbe4ef] text-[#111111]" },
+  { initials: "FE", className: "bg-[#c6f36a] text-[#111111]" },
+  { initials: "BE", className: "bg-[#d6d6db] text-[#111111]" },
+] as const;
 
 export function HeroSection() {
   const { getHeroProps, shouldReduceMotion } = useHomeMotion();
 
   return (
-    <section className="mb-32 px-6">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 lg:grid-cols-12">
-        <div className="lg:col-span-7">
-          <motion.p {...getHeroProps()} className="mb-4 text-lg font-medium">
-            Hey there, We're
+    <section className="mb-32 px-6 pt-4">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 lg:grid-cols-3 lg:items-center xl:gap-8">
+        <div className="w-full max-w-xl text-start lg:max-w-none">
+          <motion.p
+            {...getHeroProps()}
+            className="text-[1.5rem] leading-none tracking-tight text-foreground/80 md:text-[2rem]"
+          >
+            Hi, we are
           </motion.p>
           <motion.h1
             {...getHeroProps(0.1)}
-            className="mb-8 text-7xl font-bold leading-[0.9] tracking-tighter md:text-9xl"
+            className="mt-1 wrap-break-word font-medium text-[4.4rem] text-start tracking-tight text-foreground md:text-[6rem] "
           >
             Luminara
           </motion.h1>
           <motion.p
-            {...getHeroProps(0.2)}
-            className="mb-12 max-w-md text-lg text-gray-500"
+            {...getHeroProps(0.18)}
+            className="mt-3 text-[1.35rem] leading-none tracking-tight text-muted-foreground md:text-[1.7rem]"
           >
-            Engineering high-performance software solutions that stand out.
-            Helping brands scale with cutting-edge technology.
+            AI and software solutions
           </motion.p>
-          <motion.div {...getHeroProps(0.3)} className="flex items-center gap-4">
-            <button className="flex items-center gap-2 rounded-full bg-[#C5FF00] px-8 py-4 font-bold text-black transition-transform hover:scale-105">
-              Let's Connect
-              <div className="flex h-6 w-6 items-center justify-center rounded-full bg-black">
-                <div className="h-2 w-2 rounded-full bg-[#C5FF00]" />
-              </div>
-            </button>
+          <motion.p
+            {...getHeroProps(0.24)}
+            className="mt-10 max-w-md text-lg leading-8 text-muted-foreground"
+          >
+            Luminara helps teams launch, rebuild, and stabilize digital products
+            with design and engineering working as one system.
+          </motion.p>
+          <motion.div {...getHeroProps(0.32)} className="mt-12">
+            <Link
+              to="/services"
+              className="inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-primary px-7 py-3 text-base font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            >
+              Let&apos;s connect
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-black/75 text-white">
+                <ArrowUpRight size={18} />
+              </span>
+            </Link>
           </motion.div>
         </div>
 
-        <div className="relative lg:col-span-5">
-          <motion.div
-            initial={shouldReduceMotion ? undefined : { opacity: 0, scale: 0.94 }}
-            animate={shouldReduceMotion ? undefined : { opacity: 1, scale: 1 }}
-            transition={
-              shouldReduceMotion
-                ? undefined
-                : {
-                    duration: 0.8,
-                    delay: 0.4,
-                    ease: [0.22, 1, 0.36, 1],
-                  }
-            }
-            className="group relative aspect-square overflow-hidden rounded-3xl bg-gray-200"
-            data-parallax-section
-          >
-            <img
-              src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80"
-              alt="Team"
-              className="h-full w-full object-cover grayscale transition-all duration-700 group-hover:grayscale-0 will-change-transform"
-              data-parallax-image
-              referrerPolicy="no-referrer"
-            />
-            <div className="absolute right-6 top-6 flex flex-col gap-3">
-              {[Globe, Github, Linkedin, Twitter].map((Icon, i) => (
+        <motion.div
+          initial={shouldReduceMotion ? undefined : { opacity: 0, y: 24 }}
+          animate={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+          transition={
+            shouldReduceMotion
+              ? undefined
+              : {
+                  duration: 0.78,
+                  delay: 0.2,
+                  ease: [0.22, 1, 0.36, 1],
+                }
+          }
+          className="relative flex w-full justify-center"
+        >
+          <div className="mx-auto w-full max-w-[29rem] rounded-[2rem] border border-border bg-card p-4 shadow-[0_18px_40px_rgba(17,17,17,0.06)] sm:p-5">
+            <div
+              className="relative overflow-hidden rounded-[1.5rem] bg-muted"
+              data-parallax-section
+            >
+              <img
+                src="/images/team.avif"
+                alt="Luminara team"
+                className="h-[520px] w-full object-cover object-center will-change-transform sm:h-[560px]"
+                data-parallax-image
+              />
+              <div className="absolute right-5 top-7 flex flex-col items-center gap-3">
+                <span className="h-12 w-px bg-white/65" aria-hidden="true" />
+                {socialLinks.map((social) => (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    aria-label={social.label}
+                    className="flex h-12 w-12 items-center justify-center rounded-full border border-white/70 bg-[#8f9399]/92 text-white backdrop-blur-sm transition-colors hover:bg-[#74787d]"
+                  >
+                    <social.icon size={18} />
+                  </a>
+                ))}
+              </div>
+            </div>
+            <div className="flex items-center justify-center gap-3 px-6 pb-2 pt-5 text-foreground">
+              <span className="h-2.5 w-2.5 rounded-full bg-primary" />
+              <p className="text-[1.05rem] leading-none">
+                Available for new projects
+              </p>
+            </div>
+          </div>
+        </motion.div>
+
+        <motion.div
+          initial={shouldReduceMotion ? undefined : { opacity: 0, x: 20 }}
+          animate={shouldReduceMotion ? undefined : { opacity: 1, x: 0 }}
+          transition={
+            shouldReduceMotion
+              ? undefined
+              : {
+                  duration: 0.72,
+                  delay: 0.34,
+                  ease: [0.22, 1, 0.36, 1],
+                }
+          }
+          className="w-full self-center"
+        >
+          <div className="border-l border-border pl-4">
+            <p className="max-w-[220px] text-[0.95rem] leading-8 text-muted-foreground">
+              Trusted by fast-moving teams shipping product, platform, and AI
+              work.
+            </p>
+          </div>
+          <div className="mt-10">
+            <h2 className=" leading-[0.9] tracking-tight text-foreground xl:text-4xl text-lg md:text-xl">
+              Automation
+              <br />
+              <span className="text-muted-foreground">Builders</span>
+            </h2>
+          </div>
+          <div className="mt-12 flex items-center">
+            <div className="flex -space-x-3">
+              {studioAvatars.map((avatar) => (
                 <div
-                  key={i}
-                  className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white/80 backdrop-blur-sm transition-colors hover:bg-[#C5FF00]"
+                  key={avatar.initials}
+                  aria-hidden="true"
+                  className={`flex h-11 w-11 items-center justify-center rounded-full border-2 border-background text-[0.68rem] font-semibold tracking-[0.18em] ${avatar.className}`}
                 >
-                  <Icon size={18} />
+                  {avatar.initials}
                 </div>
               ))}
             </div>
-            <div className="absolute bottom-6 left-6 flex items-center gap-2 rounded-full bg-white/90 px-4 py-2 backdrop-blur-sm">
-              <div className="h-2 w-2 rounded-full bg-green-500 animate-pulse" />
-              <span className="text-xs font-bold uppercase tracking-wider">
-                Available for new projects
+            <div className="ml-3 flex h-11 w-11 items-center justify-center rounded-full bg-foreground text-sm font-medium text-background">
+              98%
+            </div>
+          </div>
+          <div className="mt-8 max-w-[240px]">
+            <p className="text-[2.65rem] font-semibold leading-none tracking-tight text-foreground">
+              5K
+              <span className="ml-1 text-[1rem] font-normal text-muted-foreground">
+                clients worldwide
               </span>
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={shouldReduceMotion ? undefined : { opacity: 0, x: 50 }}
-            animate={shouldReduceMotion ? undefined : { opacity: 1, x: 0 }}
-            transition={
-              shouldReduceMotion
-                ? undefined
-                : {
-                    duration: 0.7,
-                    delay: 0.6,
-                    ease: [0.22, 1, 0.36, 1],
-                  }
-            }
-            className="absolute top-1/2 hidden max-w-[240px] -translate-y-1/2 -right-12 rounded-3xl border border-gray-100 bg-white p-8 shadow-2xl xl:block"
-          >
-            <p className="mb-2 text-xs font-bold uppercase tracking-widest text-gray-400">
-              Firm of the Year 2025
             </p>
-            <h3 className="mb-4 text-3xl font-bold leading-tight">
-              Digital Engineering
-            </h3>
-            <div className="mb-4 flex -space-x-3">
-              {[1, 2, 3, 4].map((i) => (
-                <img
-                  key={i}
-                  src={`https://i.pravatar.cc/100?u=${i}`}
-                  className="h-10 w-10 rounded-full border-2 border-white"
-                />
-              ))}
-            </div>
-            <p className="text-sm font-bold">
-              5K+{" "}
-              <span className="font-normal text-gray-400">Clients Worldwide</span>
+            <p className="mt-2 text-[1rem] leading-7 text-foreground">
+              Loved by founders globally
             </p>
-            <p className="text-xs text-gray-400">Loved by founders globally</p>
-          </motion.div>
-        </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );
