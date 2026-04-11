@@ -13,8 +13,7 @@ export function AboutSection() {
         <div className="grid grid-cols-1 items-center gap-24 lg:grid-cols-2">
           <motion.div {...getRevealProps()}>
             <h2 className="mb-8 text-4xl font-bold leading-tight tracking-tight md:text-5xl">
-              We're Luminara, a software team with a passion for turning ideas
-              into
+              We're Orion, a software team with a passion for turning ideas into
               <span className="text-gray-400">
                 {" "}
                 intuitive, user-first experiences.
@@ -45,7 +44,7 @@ export function AboutSection() {
               className="inline-flex items-center gap-2 rounded-full bg-black px-8 py-4 font-bold text-white transition-all hover:bg-black/80"
             >
               Explore Our Work
-              <ArrowUpRight size={20} className="text-[#C5FF00]" />
+              <ArrowUpRight size={20} className="text-primary" />
             </Link>
           </motion.div>
           <motion.div

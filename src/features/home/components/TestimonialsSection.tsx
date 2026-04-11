@@ -7,7 +7,7 @@ const testimonials = [
   {
     name: "Sarah L.",
     role: "Founder of Lumovia",
-    text: "Luminara transformed our vision into a high-performance reality. Their technical expertise is unmatched.",
+    text: "Orion transformed our vision into a high-performance reality. Their technical expertise is unmatched.",
     avatar: "https://i.pravatar.cc/150?u=sarah",
   },
   {

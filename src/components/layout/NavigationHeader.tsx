@@ -3,6 +3,7 @@ import { Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 
+import { ThemeToggle } from "@/src/components/common";
 import { cn } from "@/src/lib/utils";
 
 const navLinks = [
@@ -30,18 +31,20 @@ export function NavigationHeader() {
     <>
       <nav
         className={cn(
-          "fixed top-0 left-0 right-0 z-50 px-6 py-4 transition-all duration-300",
+          "fixed left-0 right-0 top-0 z-50 px-6 py-4 transition-all duration-300",
           scrolled
-            ? "bg-white/80 shadow-sm backdrop-blur-md"
+            ? "bg-background/85 shadow-[0_10px_30px_rgba(15,17,19,0.08)] backdrop-blur-md"
             : "bg-transparent",
         )}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between">
-          <Link to="/" className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#C5FF00]">
-              <div className="h-4 w-4 rotate-45 rounded-sm bg-black" />
+          <Link to="/" className="flex items-center gap-2 text-foreground">
+            <div className="flex size-8 items-center justify-center rounded-full">
+              {/* <div className="h-4 w-4 rotate-45 rounded-sm bg-primary-foreground" /> */}
+              {/* brand logo */}
+              <img src="/images/orion.png" alt="" />
             </div>
-            <span className="text-xl font-bold tracking-tight">Luminara</span>
+            <span className="text-xl font-bold tracking-tight">Orion</span>
           </Link>
 
           <div className="hidden items-center gap-8 md:flex">
@@ -50,8 +53,8 @@ export function NavigationHeader() {
                 <Link
                   key={link.name}
                   to={link.to}
-                  className="text-sm font-medium transition-colors hover:text-[#C5FF00]"
-                  activeProps={{ className: "text-[#1A1A1A]" }}
+                  className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
+                  activeProps={{ className: "text-foreground" }}
                 >
                   {link.name}
                 </Link>
@@ -59,34 +62,35 @@ export function NavigationHeader() {
                 <a
                   key={link.name}
                   href={link.to}
-                  className="text-sm font-medium transition-colors hover:text-[#C5FF00]"
+                  className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
                 >
                   {link.name}
                 </a>
               ),
             )}
+            <ThemeToggle />
             <a
               href="/#contact"
-              className="flex items-center gap-2 rounded-full bg-black px-6 py-2.5 text-sm font-medium text-white transition-all hover:bg-black/80"
+              className="flex min-h-11 items-center gap-2 rounded-full  bg-linear-to-t from-blue to-primary px-6 py-2.5 text-sm font-medium text-background transition-colors hover:opacity-90"
             >
               Contact Now
-              <div className="flex h-5 w-5 items-center justify-center rounded-full bg-[#C5FF00]">
-                <div className="h-2 w-2 rounded-full bg-black" />
-              </div>
             </a>
           </div>
 
-          <button
-            type="button"
-            className="p-2 md:hidden"
-            aria-expanded={isMenuOpen}
-            aria-label={
-              isMenuOpen ? "Close navigation menu" : "Open navigation menu"
-            }
-            onClick={() => setIsMenuOpen((open) => !open)}
-          >
-            {isMenuOpen ? <X /> : <Menu />}
-          </button>
+          <div className="flex items-center gap-2 md:hidden">
+            <ThemeToggle />
+            <button
+              type="button"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-background/85 text-foreground backdrop-blur-sm transition-colors hover:bg-card"
+              aria-expanded={isMenuOpen}
+              aria-label={
+                isMenuOpen ? "Close navigation menu" : "Open navigation menu"
+              }
+              onClick={() => setIsMenuOpen((open) => !open)}
+            >
+              {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
+          </div>
         </div>
       </nav>
 
@@ -96,15 +100,18 @@ export function NavigationHeader() {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="fixed inset-0 z-40 bg-white px-6 pt-24 md:hidden"
+            className="fixed inset-0 z-40 bg-background px-6 pt-24 md:hidden"
           >
             <div className="flex flex-col gap-6">
+              <div className="flex justify-end">
+                <ThemeToggle />
+              </div>
               {navLinks.map((link) =>
                 link.kind === "route" ? (
                   <Link
                     key={link.name}
                     to={link.to}
-                    className="text-2xl font-bold"
+                    className="text-2xl font-bold text-foreground"
                     onClick={() => setIsMenuOpen(false)}
                   >
                     {link.name}
@@ -113,7 +120,7 @@ export function NavigationHeader() {
                   <a
                     key={link.name}
                     href={link.to}
-                    className="text-2xl font-bold"
+                    className="text-2xl font-bold text-foreground"
                     onClick={() => setIsMenuOpen(false)}
                   >
                     {link.name}
@@ -122,7 +129,7 @@ export function NavigationHeader() {
               )}
               <a
                 href="/#contact"
-                className="w-full rounded-full bg-black px-8 py-4 text-center text-lg font-bold text-white"
+                className="inline-flex min-h-14 w-full items-center justify-center rounded-full bg-foreground px-8 py-4 text-center text-lg font-bold text-background"
                 onClick={() => setIsMenuOpen(false)}
               >
                 Contact Now

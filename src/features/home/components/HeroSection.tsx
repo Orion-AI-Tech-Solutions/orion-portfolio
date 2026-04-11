@@ -3,21 +3,22 @@ import { ArrowUpRight, Facebook, Github, Mail } from "lucide-react";
 import { motion } from "motion/react";
 
 import { useHomeMotion } from "../context/HomeMotionProvider";
+import { ConstellationBackground } from "./ConstellationBackground";
 
 const socialLinks = [
   {
-    href: "https://facebook.com/luminara",
-    label: "Luminara on Facebook",
+    href: "https://facebook.com/orion",
+    label: "Orion on Facebook",
     icon: Facebook,
   },
   {
-    href: "https://github.com/luminara",
-    label: "Luminara on GitHub",
+    href: "https://github.com/orion",
+    label: "Orion on GitHub",
     icon: Github,
   },
   {
-    href: "mailto:hello@luminara.dev",
-    label: "Email Luminara",
+    href: "mailto:hello@orion.dev",
+    label: "Email Orion",
     icon: Mail,
   },
 ] as const;
@@ -33,7 +34,8 @@ export function HeroSection() {
   const { getHeroProps, shouldReduceMotion } = useHomeMotion();
 
   return (
-    <section className="mb-32 px-6 pt-4">
+    <section className="relative mb-32 overflow-hidden px-6 pt-4">
+      <ConstellationBackground />
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 lg:grid-cols-3 lg:items-center xl:gap-8">
         <div className="w-full max-w-xl text-start lg:max-w-none">
           <motion.p
@@ -44,9 +46,14 @@ export function HeroSection() {
           </motion.p>
           <motion.h1
             {...getHeroProps(0.1)}
-            className="mt-1 wrap-break-word font-medium text-[4.4rem] text-start tracking-tight text-foreground md:text-[6rem] "
+            className="mt-1 h-fit font-medium text-[4.4rem] text-start tracking-tight text-foreground md:text-[6rem] "
           >
-            Luminara
+            <div className="flex gap-5 items-center">
+              <span className=" h-fit">Orion</span>
+              <div className="size-20">
+                <img src="/images/orion.png" className="" alt="" />
+              </div>
+            </div>
           </motion.h1>
           <motion.p
             {...getHeroProps(0.18)}
@@ -58,16 +65,16 @@ export function HeroSection() {
             {...getHeroProps(0.24)}
             className="mt-10 max-w-md text-lg leading-8 text-muted-foreground"
           >
-            Luminara helps teams launch, rebuild, and stabilize digital products
+            Orion helps teams launch, rebuild, and stabilize digital products
             with design and engineering working as one system.
           </motion.p>
           <motion.div {...getHeroProps(0.32)} className="mt-12">
             <Link
               to="/services"
-              className="inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-primary px-7 py-3 text-base font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+              className="inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-gray-800 hover:bg-gray-700 text-white from-blue to-primary px-7 py-3 text-base font-bold dark:bg-linear-to-t dark:text-primary-foreground transition-colors hover:dark:bg-primary/90"
             >
               Let&apos;s connect
-              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-black/75 text-white">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full dark:bg-black/75 dark:text-white bg-white text-gray-900">
                 <ArrowUpRight size={18} />
               </span>
             </Link>
@@ -95,7 +102,7 @@ export function HeroSection() {
             >
               <img
                 src="/images/team.avif"
-                alt="Luminara team"
+                alt="Orion team"
                 className="h-[520px] w-full object-cover object-center will-change-transform sm:h-[560px]"
                 data-parallax-image
               />

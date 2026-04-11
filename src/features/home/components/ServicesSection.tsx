@@ -1,5 +1,12 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Code2, Cpu, Layout, Plus, Smartphone } from "lucide-react";
+import {
+  ArrowUpRight,
+  Code2,
+  Cpu,
+  Layout,
+  Plus,
+  Smartphone,
+} from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 
@@ -47,11 +54,7 @@ export function ServicesSection() {
   const { sectionReveal, getRevealProps } = useHomeMotion();
 
   return (
-    <motion.section
-      id="services"
-      className="mb-32 px-6"
-      {...sectionReveal}
-    >
+    <motion.section id="services" className="mb-32 px-6" {...sectionReveal}>
       <div className="mx-auto max-w-7xl">
         <motion.div
           className="mb-16 flex items-end justify-between"
@@ -59,7 +62,7 @@ export function ServicesSection() {
         >
           <div>
             <div className="mb-4 flex items-center gap-2">
-              <div className="h-2 w-2 rounded-full bg-[#C5FF00]" />
+              <div className="h-2 w-2 rounded-full bg-primary" />
               <span className="text-xs font-bold uppercase tracking-widest">
                 Services
               </span>
@@ -76,7 +79,7 @@ export function ServicesSection() {
             className="hidden items-center gap-2 rounded-full bg-black px-8 py-3 text-sm font-bold text-white md:inline-flex"
           >
             View All Works
-            <ArrowUpRight size={18} className="text-[#C5FF00]" />
+            <ArrowUpRight size={18} className="text-primary" />
           </Link>
         </motion.div>
 
@@ -87,7 +90,9 @@ export function ServicesSection() {
                 key={i}
                 className={cn(
                   "group cursor-pointer border-b border-gray-100 py-12 transition-all",
-                  activeService === i ? "opacity-100" : "opacity-50 hover:opacity-80",
+                  activeService === i
+                    ? "opacity-100"
+                    : "opacity-50 hover:opacity-80",
                 )}
                 onClick={() => setActiveService(i)}
                 {...getRevealProps(i * 0.06)}
@@ -99,7 +104,9 @@ export function ServicesSection() {
                   <div
                     className={cn(
                       "flex h-10 w-10 items-center justify-center rounded-full transition-all",
-                      activeService === i ? "rotate-45 bg-[#C5FF00]" : "bg-gray-100",
+                      activeService === i
+                        ? "rotate-45 bg-primary"
+                        : "bg-gray-100",
                     )}
                   >
                     <Plus size={20} />

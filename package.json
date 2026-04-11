@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "commitlint": "commitlint --edit",
-    "dev": "vite dev",
+    "dev": "vite dev --port=5176",
     "build": "vite build",
     "start": "node dist/server/server.js",
     "preview": "node dist/server/server.js",

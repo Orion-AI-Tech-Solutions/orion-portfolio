@@ -25,12 +25,12 @@ export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
       {
-        title: "Services | Luminara",
+        title: "Services | Orion",
       },
       {
         name: "description",
         content:
-          "Luminara services across product engineering, mobile delivery, cloud systems, platform modernization, and UX implementation.",
+          "Orion services across product engineering, mobile delivery, cloud systems, platform modernization, and UX implementation.",
       },
     ],
   }),
@@ -47,7 +47,8 @@ function ServicesPage() {
       label: "Core delivery lane",
       summary:
         "We design and build production web platforms with stronger information hierarchy, faster feedback loops, and cleaner technical foundations.",
-      outcome: "Platform rebuilds, customer portals, internal tools, and launch-ready product surfaces.",
+      outcome:
+        "Platform rebuilds, customer portals, internal tools, and launch-ready product surfaces.",
       stack: ["React", "TanStack Start", "Node.js", "PostgreSQL"],
       icon: Code2,
       image:
@@ -58,7 +59,8 @@ function ServicesPage() {
       label: "Acquisition to retention",
       summary:
         "We ship mobile experiences that reduce onboarding friction, improve release confidence, and support real usage at launch.",
-      outcome: "Cross-platform apps, native-feeling flows, subscriptions, and recovery journeys.",
+      outcome:
+        "Cross-platform apps, native-feeling flows, subscriptions, and recovery journeys.",
       stack: ["React Native", "Expo", "TypeScript", "Firebase"],
       icon: Blocks,
       image:
@@ -69,7 +71,8 @@ function ServicesPage() {
       label: "Performance and resilience",
       summary:
         "We simplify infrastructure around observability, deployment safety, and operating cost so teams can ship without fragile handoffs.",
-      outcome: "Cloud migrations, deployment pipelines, monitoring, and security hardening.",
+      outcome:
+        "Cloud migrations, deployment pipelines, monitoring, and security hardening.",
       stack: ["AWS", "Docker", "Terraform", "GCP"],
       icon: Database,
       image:
@@ -80,7 +83,8 @@ function ServicesPage() {
       label: "Design translated into product",
       summary:
         "We bridge design and engineering with accessible interfaces, durable component systems, and interactions that clarify the product instead of decorating it.",
-      outcome: "Design systems, conversion-critical UX, frontend refactors, and product polish passes.",
+      outcome:
+        "Design systems, conversion-critical UX, frontend refactors, and product polish passes.",
       stack: ["Figma", "Tailwind", "Accessibility", "Design Systems"],
       icon: Sparkles,
       image:
@@ -136,7 +140,7 @@ function ServicesPage() {
     {
       title: "Small team, senior execution",
       detail:
-        "Luminara stays intentionally lean so strategy, implementation, and QA remain close together.",
+        "Orion stays intentionally lean so strategy, implementation, and QA remain close together.",
     },
     {
       title: "Design and engineering in the same room",
@@ -418,21 +422,18 @@ function ServicesPage() {
 
       <motion.section className="px-6 py-20" {...sectionReveal}>
         <div className="mx-auto max-w-7xl border-t border-gray-200 pt-12">
-          <motion.div
-            className="mb-10 max-w-3xl"
-            {...getRevealProps()}
-          >
+          <motion.div className="mb-10 max-w-3xl" {...getRevealProps()}>
             <p className="text-sm font-semibold uppercase tracking-[0.22em] text-gray-500">
-              About Luminara
+              About Orion
             </p>
             <h2 className="mt-4 text-4xl font-bold tracking-tight md:text-5xl">
               We work like a product partner, not a handoff vendor.
             </h2>
             <p className="mt-4 text-base leading-8 text-gray-600">
-              Luminara combines frontend implementation, product thinking,
-              and technical systems work in one delivery rhythm. That usually
-              means fewer translation errors, less coordination drag, and a
-              better standard of finish by the time the work ships.
+              Orion combines frontend implementation, product thinking, and
+              technical systems work in one delivery rhythm. That usually means
+              fewer translation errors, less coordination drag, and a better
+              standard of finish by the time the work ships.
             </p>
           </motion.div>
 
@@ -444,7 +445,7 @@ function ServicesPage() {
             >
               <img
                 src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80"
-                alt="Luminara collaboration session"
+                alt="Orion collaboration session"
                 className="h-full w-full object-cover grayscale will-change-transform"
                 data-parallax-image
                 referrerPolicy="no-referrer"

@@ -22,12 +22,12 @@ export const Route = createFileRoute("/works")({
   head: () => ({
     meta: [
       {
-        title: "Works | Luminara",
+        title: "Works | Orion",
       },
       {
         name: "description",
         content:
-          "Selected Luminara projects across product design, full-stack delivery, mobile engineering, and cloud platforms.",
+          "Selected Orion projects across product design, full-stack delivery, mobile engineering, and cloud platforms.",
       },
     ],
   }),
@@ -156,7 +156,8 @@ function WorksPage() {
                 ease: "none",
                 scrollTrigger: {
                   trigger:
-                    element.closest("[data-project-row]") ?? element.parentElement,
+                    element.closest("[data-project-row]") ??
+                    element.parentElement,
                   start: "top bottom",
                   end: "bottom top",
                   scrub: true,
@@ -240,8 +241,8 @@ function WorksPage() {
               Products shaped around traction, not presentation.
             </h1>
             <p className="max-w-2xl text-lg leading-8 text-gray-600">
-              A focused view of recent Luminara work across platform
-              rebuilds, mobile launches, infrastructure migrations, and commerce
+              A focused view of recent Orion work across platform rebuilds,
+              mobile launches, infrastructure migrations, and commerce
               optimization.
             </p>
           </motion.div>
