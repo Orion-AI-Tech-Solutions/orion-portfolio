@@ -3,7 +3,7 @@ import { Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 
-import { ThemeToggle } from "@/src/components/common";
+import { Logo, ThemeToggle } from "@/src/components/common";
 import { cn } from "@/src/lib/utils";
 
 const navLinks = [
@@ -39,12 +39,10 @@ export function NavigationHeader() {
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between">
           <Link to="/" className="flex items-center gap-2 text-foreground">
-            <div className="flex size-8 items-center justify-center rounded-full">
-              {/* <div className="h-4 w-4 rotate-45 rounded-sm bg-primary-foreground" /> */}
-              {/* brand logo */}
-              <img src="/images/orion.png" alt="" />
-            </div>
-            <span className="text-xl font-bold tracking-tight">Orion</span>
+            {/* <div className="w-52">
+              <img src="/images/Orion-logo.png" alt="" />
+            </div> */}
+            <Logo className="w-12 text-primary dark:text-foreground" />
           </Link>
 
           <div className="hidden items-center gap-8 md:flex">
@@ -71,7 +69,7 @@ export function NavigationHeader() {
             <ThemeToggle />
             <a
               href="/#contact"
-              className="flex min-h-11 items-center gap-2 rounded-full  bg-linear-to-t from-blue to-primary px-6 py-2.5 text-sm font-medium text-background transition-colors hover:opacity-90"
+              className="flex min-h-11 items-center gap-2 rounded-full bg-primary px-6 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:opacity-90"
             >
               Contact Now
             </a>

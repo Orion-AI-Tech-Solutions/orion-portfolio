@@ -105,7 +105,7 @@ export function ServicesSection() {
                     className={cn(
                       "flex h-10 w-10 items-center justify-center rounded-full transition-all",
                       activeService === i
-                        ? "rotate-45 bg-primary"
+                        ? "rotate-45 bg-primary text-primary-foreground"
                         : "bg-gray-100",
                     )}
                   >

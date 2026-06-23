@@ -40,41 +40,37 @@ export function HeroSection() {
         <div className="w-full max-w-xl text-start lg:max-w-none">
           <motion.p
             {...getHeroProps()}
-            className="text-[1.5rem] leading-none tracking-tight text-foreground/80 md:text-[2rem]"
+            className="text-lg leading-none tracking-tight text-muted-foreground"
           >
             Hi, we are
           </motion.p>
           <motion.h1
             {...getHeroProps(0.1)}
-            className="mt-1 h-fit font-medium text-[4.4rem] text-start tracking-tight text-foreground md:text-[6rem] "
+            className=" h-fit font-medium text-7xl my-3 text-start tracking-wide text-foreground "
           >
-            <div className="flex gap-5 items-center">
-              <span className=" h-fit">Orion</span>
-              <div className="size-20">
-                <img src="/images/orion.png" className="" alt="" />
-              </div>
-            </div>
+            Orion
           </motion.h1>
           <motion.p
             {...getHeroProps(0.18)}
-            className="mt-3 text-[1.35rem] leading-none tracking-tight text-muted-foreground md:text-[1.7rem]"
+            className=" text-2xl font-bold leading-none tracking-wide uppercase text-muted-foreground"
           >
-            AI and software solutions
+            Intelligent Systems
           </motion.p>
           <motion.p
             {...getHeroProps(0.24)}
             className="mt-10 max-w-md text-lg leading-8 text-muted-foreground"
           >
-            Orion helps teams launch, rebuild, and stabilize digital products
-            with design and engineering working as one system.
+            We build AI-powered automation and custom software solutions that
+            help businesses streamline operations, improve decision-making, and
+            scale efficiently.
           </motion.p>
           <motion.div {...getHeroProps(0.32)} className="mt-12">
             <Link
               to="/services"
-              className="inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-gray-800 hover:bg-gray-700 text-white from-blue to-primary px-7 py-3 text-base font-bold dark:bg-linear-to-t dark:text-primary-foreground transition-colors hover:dark:bg-primary/90"
+              className="inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-primary px-7 py-3 text-base font-bold text-primary-foreground"
             >
               Let&apos;s connect
-              <span className="flex h-11 w-11 items-center justify-center rounded-full dark:bg-black/75 dark:text-white bg-white text-gray-900">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-background text-foreground">
                 <ArrowUpRight size={18} />
               </span>
             </Link>
@@ -88,10 +84,10 @@ export function HeroSection() {
             shouldReduceMotion
               ? undefined
               : {
-                  duration: 0.78,
-                  delay: 0.2,
-                  ease: [0.22, 1, 0.36, 1],
-                }
+                duration: 0.78,
+                delay: 0.2,
+                ease: [0.22, 1, 0.36, 1],
+              }
           }
           className="relative flex w-full justify-center"
         >
@@ -136,10 +132,10 @@ export function HeroSection() {
             shouldReduceMotion
               ? undefined
               : {
-                  duration: 0.72,
-                  delay: 0.34,
-                  ease: [0.22, 1, 0.36, 1],
-                }
+                duration: 0.72,
+                delay: 0.34,
+                ease: [0.22, 1, 0.36, 1],
+              }
           }
           className="w-full self-center"
         >

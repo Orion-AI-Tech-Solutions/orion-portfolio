@@ -31,19 +31,19 @@
 
 @layer base {
   :root {
-    --background: #f8f8f8;
+    --background: #f4f7fc;
     --foreground: #1a1a1a;
     --card: #ffffff;
     --card-foreground: #1a1a1a;
     --muted: #ecece8;
     --muted-foreground: #5f6368;
     --border: #d9dde3;
-    --primary: #30c0c9;
+    --primary: #004fba;
     --blue: #1971bb;
-    --primary-foreground: #111111;
+    --primary-foreground: #f4f7fc;
     --secondary: #111111;
     --secondary-foreground: #f8f8f8;
-    --accent: #dce7ff;
+    --accent: #4a90e2;
     --accent-foreground: #152238;
     --success: #1f9d55;
     --success-foreground: #f7fffb;
@@ -59,12 +59,12 @@
     --muted: #1f2428;
     --muted-foreground: #a9b2bc;
     --border: #2a3137;
-    --primary: #17dfdd;
+    --primary: #004fba;
     --blue: #1971bb;
     --primary-foreground: #111111;
     --secondary: #22272c;
     --secondary-foreground: #f3f5f7;
-    --accent: #1b2331;
+    --accent: #4a90e2;
     --accent-foreground: #dce7ff;
     --success: #28c76f;
     --success-foreground: #07140c;
