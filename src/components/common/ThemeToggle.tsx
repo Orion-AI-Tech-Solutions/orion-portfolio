@@ -2,6 +2,8 @@ import { Moon, Sun } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 
+import { cn } from "@/src/lib/utils";
+
 const STORAGE_KEY = "theme";
 const TRANSITION_CLASS = "theme-transition";
 const TRANSITION_DURATION_MS = 220;
@@ -40,7 +42,7 @@ function enableThemeTransition() {
   }, TRANSITION_DURATION_MS);
 }
 
-export function ThemeToggle() {
+export function ThemeToggle({ className }: { className?: string }) {
   const [theme, setTheme] = useState<Theme>("light");
   const [mounted, setMounted] = useState(false);
 
@@ -75,7 +77,10 @@ export function ThemeToggle() {
   return (
     <button
       type="button"
-      className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-background/85 text-foreground backdrop-blur-sm transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/45"
+      className={cn(
+        "inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-background/85 text-foreground backdrop-blur-sm transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/45",
+        className,
+      )}
       aria-label={
         mounted
           ? `Switch to ${nextTheme} mode`

@@ -19,7 +19,7 @@ import { HomeMotionProvider } from "../context/HomeMotionProvider";
 
 export function HomePage() {
   return (
-    <div className="pt-32">
+    <div>
       <HomeMotionProvider>
         <HeroSection />
         <TrustBarSection />
